@@ -16,6 +16,10 @@ public extension Array {
     public subscript(_ ix: UInt16) -> Element {
         return self[Int(ix)]
     }
+    
+    public func copy() -> [Element] {
+        return Array(self)
+    }
 }
 
 public extension ContiguousArray {
@@ -26,6 +30,21 @@ public extension ContiguousArray {
 
     public subscript(_ ix: UInt16) -> Element {
         return self[Int(ix)]
+    }
+}
+
+public extension Array<Any>.SubSequence {
+    
+    public subscript(_ ix: UInt8) -> Element {
+        return self[Int(ix)]
+    }
+    
+    public subscript(_ ix: UInt16) -> Element {
+        return self[Int(ix)]
+    }
+    
+    public func copy() -> [Element] {
+        return Array(self)
     }
 }
 
