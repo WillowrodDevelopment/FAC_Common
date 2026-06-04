@@ -36,7 +36,7 @@ public class LoggingService {
     }
     
     public func log(_ message: String) {
-        log(type: .info, message: message)
+        log(type: .log, message: message)
     }
     
     public func logProcessor(_ pc: UInt16, opcode: String, message: String?) {
@@ -89,12 +89,14 @@ public extension LogcatType {
         switch self {
         case .warning:
             return "🟠"
-        case .info:
-            return "🟢"
+        case .log:
+            return "🪵"
         case .error:
             return "🔴"
         case .network:
             return "🔵"
+        case .info:
+            return "🟢"
         }
     }
 }

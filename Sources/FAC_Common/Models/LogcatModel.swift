@@ -9,7 +9,7 @@ import Foundation
 import SwiftUI
 
 public enum LogcatType: CaseIterable {
-    case warning, info, error, network
+    case warning, info, error, network, log
     
     public func title() -> String {
         switch self {
@@ -21,6 +21,8 @@ public enum LogcatType: CaseIterable {
             return "ERROR"
         case .network:
             return "Network"
+        case .log:
+            return "Log"
         }
     }
     
@@ -29,11 +31,13 @@ public enum LogcatType: CaseIterable {
         case .warning:
             return .orange
         case .info:
-            return .black
+            return .blue
         case .error:
             return .red
         case .network:
             return .green
+        case .log:
+            return .black
         }
     }
 }
