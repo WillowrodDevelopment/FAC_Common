@@ -72,6 +72,14 @@ public extension UInt8 {
         return String(self, radix: 2).padded(size: 8)
     }
     
+    public func hexMarked() -> String {
+        return "0x\(String(self, radix: 16).padded(size: 2))"
+    }
+
+    public func binMarked() -> String {
+        return "bx\(String(self, radix: 2).padded(size: 8))"
+    }
+    
     public func toLog() -> String {
         return "\(self) : \(self.hex()) : \(self.bin())"
     }
