@@ -7,5 +7,5 @@
 
 
 public enum ProcessorSpeed: Int {
-    case standard = 50, paused = 1, turbo = 100, unrestricted = 10000000
+    case standard = 50, paused = 1, unrestricted = 10000000
 }

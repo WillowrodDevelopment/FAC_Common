@@ -63,10 +63,11 @@ public class LoggingService {
     }
     
     private func log(type: LogcatType, message: String) {
-        
+        #if DEBUG
             if printToConsole {
                 print("\(type.symbol()) - \(message)")
             }
+        #endif
         if isLogging {
                 DispatchQueue.main.async {
                     if self.logcat.count > 1000 {
