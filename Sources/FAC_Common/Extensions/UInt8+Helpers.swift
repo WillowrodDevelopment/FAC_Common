@@ -73,7 +73,7 @@ public extension UInt8 {
     }
     
     public func hexMarked() -> String {
-        return "0x\(String(self, radix: 16).padded(size: 2))"
+        return "0x\(String(self, radix: 16).padded(size: 2).uppercased())"
     }
 
     public func binMarked() -> String {

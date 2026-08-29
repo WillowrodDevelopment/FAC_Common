@@ -25,7 +25,7 @@ public extension UInt16 {
     }
     
     public func hexMarked() -> String {
-        return "0x\(String(self, radix: 16).padded(size: 4))"
+        return "0x\(String(self, radix: 16).padded(size: 4).uppercased())"
     }
 
     public func binMarked() -> String {
