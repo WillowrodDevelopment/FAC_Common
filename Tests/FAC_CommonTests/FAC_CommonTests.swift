@@ -2,10 +2,11 @@ import XCTest
 @testable import FAC_Common
 
 final class FAC_CommonTests: XCTestCase {
-    func testExample() throws {
-        // This is an example of a functional test case.
-        // Use XCTAssert and related functions to verify your tests produce the correct
-        // results.
-        XCTAssertEqual(FAC_Common().text, "Hello, World!")
+    /// Smoke test: the package's shared services exist and start from a clean
+    /// slate. (The interesting behaviour lives in the focused test files.)
+    func testLoggingServiceStartsWithNothingToReport() {
+        let service = LoggingService()
+        XCTAssertTrue(service.logcat.isEmpty)
+        XCTAssertFalse(service.isLogging)
     }
 }
