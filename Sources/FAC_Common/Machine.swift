@@ -59,3 +59,12 @@ public extension Z80Machine {
     func postFetch(pc: UInt16) {}
     func preInPerform() {}
 }
+
+/// The hardware a 6502 machine provides: its memory map and the interrupt
+/// line. A machine that does not consume a read or write falls through to the
+/// CPU's own RAM.
+public protocol M6502Machine: Machine {
+    func memoryRead(from address: UInt16) async -> UInt8
+    func memoryWrite(to address: UInt16, value: UInt8) async
+    func handleInterupt() async
+}
