@@ -49,6 +49,14 @@ final class AddressTests: XCTestCase {
         XCTAssertEqual(vic.space, "vic20")
     }
 
+    func testAddressSpaceRoundTripsThroughJSON() throws {
+        let data = try JSONEncoder().encode(AddressSpace.spectrum128K)
+        XCTAssertEqual(try JSONDecoder().decode(AddressSpace.self, from: data), .spectrum128K)
+
+        let flat = try JSONEncoder().encode(AddressSpace.flat("vic20"))
+        XCTAssertEqual(try JSONDecoder().decode(AddressSpace.self, from: flat), .flat("vic20"))
+    }
+
     func testOrderingIsSpaceThenBankThenOffset() throws {
         let s = AddressSpace.spectrum128K
         let otherSpace = Address(space: "aaa", offset: 0)

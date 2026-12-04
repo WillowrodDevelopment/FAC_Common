@@ -47,7 +47,7 @@ public struct Address: Hashable, Comparable, Sendable, Codable, CustomStringConv
 
 /// The shape of a machine's memory: page size, how many pages, and an id that
 /// keeps addresses from different machines from colliding.
-public struct AddressSpace: Sendable, Equatable {
+public struct AddressSpace: Sendable, Equatable, Codable {
     public let id: String
     /// Bytes per bank. A flat space uses 64K.
     public let pageSize: Int
