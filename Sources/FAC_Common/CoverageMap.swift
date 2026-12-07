@@ -65,4 +65,30 @@ public final class CoverageMap: @unchecked Sendable {
         defer { lock.unlock() }
         return marks.sorted { $0.key < $1.key }.map { ($0.key, $0.value) }
     }
+
+    /// How many addresses in one bank are covered (DIS-12).
+    public func coveredCount(space: String, bank: Int?) -> Int {
+        lock.lock()
+        defer { lock.unlock() }
+        return marks.keys.filter { $0.space == space && $0.bank == bank }.count
+    }
+
+    /// The first address in `space` that never executed, walking banks in
+    /// address order and restarting after `after` when one is given (DIS-12).
+    public func nextUnknown(in space: AddressSpace, after address: Address? = nil) -> Address? {
+        lock.lock()
+        let covered = Set(marks.keys)
+        lock.unlock()
+
+        let banks: [Int?] = space.isFlat ? [nil] : (0..<space.bankCount).map { Optional($0) }
+        for bank in banks {
+            for offset in 0..<space.pageSize {
+                let candidate = Address(space: space.id, bank: bank, offset: UInt16(offset))
+                if let address, candidate <= address { continue }
+                if covered.contains(candidate) { continue }
+                return candidate
+            }
+        }
+        return nil
+    }
 }
